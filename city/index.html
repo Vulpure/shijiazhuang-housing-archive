@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- 2026-12-20 · 石家庄住宅档案城市入口，直接读取静态楼盘及联系方式 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="description" content="按城市、行政区和小区查阅住宅档案，核对住建部门公示，按房号查看日照、月照和楼栋遮挡。">
+  <meta name="archive-portal" content="home"><title>石家庄住宅档案 · 雾月工作室</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/portal.js"></script>
+</head>
+<body>
+  <div id="residence-portal" data-home="true"></div>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-art" role="img" aria-label="石家庄正太车站，E2568 摄于 2024 年 6 月"></div><a class="credit" href="https://commons.wikimedia.org/wiki/File:Zhengtai_Railway_Shijiazhuang_Station.jpg" target="_blank" rel="noopener noreferrer">正太车站 · E2568 / CC0</a>
+      <div class="wrap">
+        <h1 id="headline">石家庄住宅档案</h1>
+        <p>查阅小区公示，按房号查看日照、月照与楼栋遮挡。</p>
+        <form id="lookup" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input id="query" type="search" aria-label="搜索小区名、公示名或地址" placeholder="搜索小区名、公示名或地址" autocomplete="off" maxlength="100">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+    </section>
+    <section class="directory wrap" id="directory" aria-labelledby="dir-title">
+      <div class="toolbar">
+        <h2 id="dir-title">小区目录</h2>
+        <div class="districts" id="filters" aria-label="按行政区筛选"></div>
+        <div id="display">
+          <span id="total" aria-live="polite"></span>
+          <div class="switch">
+            <button type="button" data-view="cards" title="卡片视图" aria-label="卡片视图" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg>
+            </button>
+            <button type="button" data-view="list" title="列表视图" aria-label="列表视图" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status">正在读取楼盘档案…</p><div id="results"></div>
+      <noscript>请开启浏览器的 JavaScript 功能以使用小区目录和日照模拟。</noscript>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <p><strong>石家庄住宅档案</strong>雾月工作室出品</p>
+    <p>模拟基于有限资料，仅供参考。项目信息以官方公示为准。</p>
+  </footer>
+</body>
+</html>
