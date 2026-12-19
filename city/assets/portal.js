@@ -130,7 +130,7 @@
       ${e.sources.map(s=>`<div class="permit">${external(s.url,s.name)}<p>${safe(s.address)}</p>${s.permit?`<p>工程规划许可　<span>${safe(s.permit)}</span></p>`:''}</div>`).join('')}
       ${e.docs.length>1||e.folders.length||!primary(e)?'<h3>小区资料</h3>'+documents(e):''}
       <p class="notice">资料和模拟结果仅供参考，请以官方公示为准。</p>
-      ${current?.id===e.id&&location.href.split(/[?#]/)[0]===new URL(root+(primary(e)?.href||''),location.href).href?'':reportLink(e)}`);
+      ${current?.id===e.id&&location.pathname===new URL(root+(primary(e)?.href||''),location.href).pathname?'':reportLink(e)}`);
   }
   function showCities(){
     const provinces=[...new Set(cities.map(c=>c.province))];

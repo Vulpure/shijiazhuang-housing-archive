@@ -22,7 +22,7 @@
     if(ids.has(m.id))throw Error('小区标识重复');
     const e={id:m.id,name:txt(m.name),alias:txt(m.alias),developer:txt(m.developer),location:txt(m.location),
       updated:txt(m.updated),roomDate:txt(m.roomDate),report:txt(m.report,24),intro:txt(m.intro,480),
-      coverNote:txt(m.coverNote,20),folders:[],sources:[],docs:[{href:path,name:txt(m.name),version:txt(m.version,16)}]};
+      coverNote:txt(m.coverNote,20),folders:[],sources:[],docs:[{href:offline?path:path+'?archive=report',name:txt(m.name),version:txt(m.version,16)}]};
     const cover=picture(m.cover);
     if(cover)e.cover=path.slice(0,path.lastIndexOf('/')+1)+cover;
     if(Array.isArray(m.sources))for(const s of m.sources.slice(0,12)){
@@ -38,28 +38,18 @@
     if(!area){area={id:m.areaId,name:txt(m.area),slug:txt(m.slug),estates:[]};c.areas.push(area);}
     area.estates.push(e);ids.add(m.id);
   }
-  // 只处理约定路径，下载开头至多 32 KiB。完全不解析 DOM 或执行外来 HTML。
+  // 只读取约定路径。消费完整响应，然后从前段提取 JSON，避免中间缓存保留截断文件。
   async function read(path){
-    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),8000);
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
     try {
       const metadataURL=new URL(path,base);
       // 正常打开报告时使用原址。避免截断的元数据响应被浏览器或中间缓存用于展示。
       metadataURL.searchParams.set('atlas-metadata','1');
-      const res=await fetch(metadataURL,{headers:{Range:'bytes=0-32767'},mode:'same-origin',credentials:'omit',
+      const res=await fetch(metadataURL,{mode:'same-origin',credentials:'omit',
         cache:'no-store',signal:controller.signal});
       if(res.status===404||res.status===410)return null;
       if(!res.ok||!res.body)throw Error('无法读取 '+res.status);
-      const reader=res.body.getReader(), decoder=new TextDecoder();
-      let text='',size=0;
-      try{
-        while(size<32768){
-          const {value,done}=await reader.read();
-          if(done)break;
-          const bytes=value.subarray(0,32768-size);size+=bytes.length;
-          text+=decoder.decode(bytes,{stream:true});
-          if(/<\/script\s*>|<\/head\s*>/i.test(text))break;
-        }
-      }finally{reader.cancel().catch(()=>{});}
+      const text=new TextDecoder().decode((await res.arrayBuffer()).slice(0,32768));
       const part=text.match(/<script\s+type="application\/json"\s+id="residence-data"\s*>([\s\S]*?)<\/script\s*>/i);
       if(!part){
         if(/<meta name="archive-portal"/i.test(text))return null; // SPA 兜底返回首页
