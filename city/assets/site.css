@@ -1,0 +1,314 @@
+/* 2026-12-20 · 石家庄住宅档案首页和独立报告共享的导航与资料面板 */
+:root,:host {
+  --ink:#162f30;--deep:#103f3c;--green:#10675b;--dim:#607373;--pale:#ebf4f0;--line:#dce5e1;
+  --page:1160px;--gutter:6vw;
+  display:block;color:var(--ink);text-align:left;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:normal;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f8faf9;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,dl,dd{margin:0}
+a,button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,input{border:0;padding:0;background:none}
+a,button{cursor:pointer;text-decoration:none;transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s}
+button,a,.numbers span,.address,.choice,.out,.doc,.logo,.city,.cover span,.title-row{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{white-space:nowrap}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #df943c;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+.wrap{width:calc(100% - var(--gutter) * 2);max-width:var(--page);margin-inline:auto}
+.mast{background:#fff;border-bottom:1px solid #162f3010}
+nav{display:flex;align-items:center;min-height:74px}
+.logo{font-weight:750;font-size:22px;color:var(--deep);letter-spacing:1.5px;gap:9px}
+.logo img{display:block;margin-left:-2px}
+.city{margin-left:25px;border-left:1px solid var(--line);padding-left:24px;gap:6px;font-weight:500}
+.city svg:first-child{color:var(--green);width:18px}
+.city svg:last-child{width:15px}
+.links{display:flex;align-items:center;gap:36px;margin-left:auto;align-self:stretch;font-weight:500}
+.links .active{align-self:stretch;position:relative;color:var(--green);font-weight:650}
+.links .active:after{content:"";position:absolute;bottom:-1px;left:7%;right:7%;height:3px;background:var(--green)}
+.contact{border:1px solid #bed4cb;background:white;color:var(--green);height:38px;padding:0 17px;border-radius:8px;font-size:14px}
+.mobile-menu,.mobile-contact{display:none}
+.inside nav,.crumb .wrap{max-width:1840px;width:94%}
+.inside nav{min-height:60px}
+.inside .logo{font-size:19px}
+.inside img{width:32px;height:32px}
+.crumb{background:#f5faf7;border-bottom:1px solid #d6e5df;font-size:14px;color:var(--green)}
+.crumb .wrap,.crumb .wrap div{min-height:42px;display:flex;gap:22px;justify-content:space-between;align-items:center}
+.crumb svg{width:17px}
+.hero{position:relative;isolation:isolate;background:#f8f4e9;overflow:hidden}
+.hero-art{position:absolute;inset:0 0 0 auto;width:min(100%,max(1110px,80vw));z-index:-1;
+  background:none;
+  mask-image:linear-gradient(90deg,transparent 0%,#0003 10%,black 36%)}
+.hero .wrap{padding:clamp(52px,4.45vw,78px) 0 clamp(58px,4.7vw,84px)}
+h1{margin-left:-2px;font:700 clamp(42px,3.72vw,60px)/1.23 "Songti SC","STSong","SimSun",serif;letter-spacing:.055em;color:#103d38}
+.hero p{color:#49605a;font-size:16px;letter-spacing:.035em;margin-top:13px}
+#lookup{display:flex;align-items:center;width:min(510px,48%);margin-top:32px;padding:6px 6px 6px 19px;gap:13px;
+ background:white;border:1px solid #dfe2d8;border-radius:12px;box-shadow:0 7px 20px #3a534a0e,0 2px 5px #3a534a07}
+#lookup:focus-within{border-color:#45897a;box-shadow:0 0 0 3px #2b77641a}
+#lookup svg{color:#627c77;width:21px;height:21px}
+#lookup input{min-width:0;flex:1;outline:none;font-size:16px;appearance:none}
+#lookup input::placeholder{color:#86948f;font-size:15px}
+#lookup button,.primary{background:var(--green);color:#fff;font-weight:550;border-radius:7px}
+#lookup button{height:44px;padding:0 28px;letter-spacing:.1em}
+.directory{padding-top:38px;padding-bottom:58px}
+.toolbar,#display,.switch,.districts{display:flex;align-items:center}
+.toolbar{gap:22px;margin-bottom:22px}
+.toolbar h2{font-size:24px;letter-spacing:.04em;font-weight:680;line-height:1.25;flex-shrink:0}
+.districts{gap:6px;flex-wrap:wrap;padding-left:22px;position:relative}
+.districts:before{content:"";width:1px;height:20px;background:#d8e1dd;position:absolute;left:0}
+.districts button{border-radius:7px;padding:6px 15px;color:#556b69;font-size:14px}
+.districts button[aria-pressed=true]{background:#e1f0ea;color:#096255;font-weight:600}
+#display{margin-left:auto;gap:20px;flex-shrink:0;font-size:14px;color:var(--dim)}
+.switch{gap:2px;border-radius:8px;background:white;border:1px solid var(--line);padding:3px}
+.switch button{border-radius:5px;color:#82938e;width:33px;height:28px}
+.switch svg{width:17px;height:17px;stroke-width:2}
+.switch button[aria-pressed=true]{background:#e3f1ec;color:var(--green)}
+#results{display:grid;gap:18px}
+article{display:grid;grid-template-columns:30% minmax(0,1fr) auto;gap:clamp(18px,2.4vw,38px);align-items:center;border-radius:16px;
+  background:white;border:1px solid #dce5e0;box-shadow:0 3px 12px #0c382c04;padding:18px 34px 18px 18px}
+.cover{display:flex;aspect-ratio:1.76;border-radius:10px;overflow:hidden;position:relative;width:100%;background:var(--pale);color:#659385}
+.cover>svg{width:58px;height:58px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover span{position:absolute;bottom:12px;left:12px;border-radius:5px;font-size:12px;padding:4px 9px;color:#fff;background:#122d2cd1;gap:5px}
+.cover span svg{width:15px;height:15px}
+.info{min-width:0}
+.title-row{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:9px}
+.title-row h3{line-height:1.35;font-size:24px;font-weight:660;letter-spacing:.025em;overflow-wrap:anywhere}
+.estate-name{text-align:left;white-space:normal}
+.area-tag{background:var(--pale);font-size:13px;line-height:23px;color:var(--green);padding:1px 9px;border-radius:5px}
+.alias,.address{font-size:14px;color:#5d716e;overflow-wrap:anywhere}
+.address{margin-top:5px;gap:6px;justify-content:flex-start;display:flex}
+.address svg{width:16px;height:16px}
+.numbers{margin-top:22px;display:flex;align-items:center;gap:0;font-size:14px;color:#49605d;flex-wrap:wrap}
+.numbers span{gap:4px;white-space:nowrap;line-height:18px;padding-right:18px}
+.numbers span+span{border-left:1px solid var(--line);padding-left:18px}
+.numbers b{color:var(--ink);font-size:16px;font-weight:620}
+.numbers svg{margin-right:3px;width:17px;height:17px;stroke-width:1.6;color:#508177}
+.actions{display:grid;gap:12px;align-content:center;min-width:166px}
+.actions>*{font-weight:550;border-radius:8px;font-size:15px;height:44px;padding:0 16px;white-space:nowrap}
+.primary{padding:10px 18px}
+.primary svg:last-child{width:17px;margin-left:5px}
+.actions .profile-btn{border:1px solid #cddcd6;color:var(--deep)}
+.actions .profile-btn svg{width:17px}
+.list article{grid-template-columns:1fr auto;padding:22px 28px;gap:15px;border-radius:10px}
+.list .cover,.list .alias,.list .numbers{display:none}
+.list .title-row{margin-bottom:0}
+.list .title-row h3{font-size:19px}
+.list .actions{display:flex;flex-direction:row-reverse}
+.list .actions>*{font-size:14px;height:40px}
+.empty{padding:50px 0;text-align:center;border-block:1px solid var(--line);color:var(--dim)}
+.empty button{margin-left:16px;color:var(--green);text-decoration:underline}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 32px;border-top:1px solid var(--line);color:#6a7e78;font-size:13px}
+.foot strong{font-size:15px;font-weight:650;color:#3b5e57;letter-spacing:.035em;padding-right:16px;margin-right:16px;border-right:1px solid #cedbd6}
+/* 目录、档案和联系方式对话框 */
+dialog{padding:0;border:0;background:white;border-radius:18px;color:var(--ink);width:min(560px,92vw);box-shadow:0 16px 80px #102f3433;
+  max-height:88vh;max-height:88dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0c252869;backdrop-filter:blur(4px)}
+.dialog-title{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);gap:12px}
+.dialog-title h2{font-size:19px;letter-spacing:.03em;overflow-wrap:anywhere}
+.close{width:32px;height:32px;flex:none;background:#f2f6f4;border-radius:50%;color:var(--dim)}
+.dialog-body{padding:24px 26px 28px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.dialog-body h3{font-size:16px;margin:20px 0 7px}
+.dialog-body h3:first-child{margin-top:0}
+.dialog-body p{color:#506965;font-size:14px;line-height:1.85}
+.dialog-body .notice{border-radius:8px;background:#f8f6ef;color:#796038;padding:10px 14px;font-size:13px;margin-top:18px}
+.dialog-body .fine{color:var(--dim);font-size:13px;margin-top:10px}
+.dialog-body .primary{margin-top:18px}
+.dialog-body .numbers{gap:8px 0}
+.dialog-body .numbers span{padding-right:12px}
+.dialog-body .numbers span+span{padding-left:12px}
+.wechat,.profile-title,.nav-area,.doc,.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profile-title h3:first-child{font-size:21px;margin:0}
+.profile-title span,dt{color:var(--dim);font-size:14px}
+dl{margin-top:12px}
+dl div{display:flex;gap:18px;margin-top:6px;font-size:14px}
+dt{flex:0 0 62px}
+.permit{padding:13px 0;border-bottom:1px solid var(--line)}
+.permit p{font-size:13px;margin-top:3px}
+.permit span{display:inline-block}
+.out{color:var(--green);font-weight:600;justify-content:flex-start;gap:4px;text-decoration:underline;text-decoration-color:#8eb4a8;text-underline-offset:4px}
+.out svg,.nav-area svg,.choices svg,.doc svg,.dialog-body h3 svg{width:17px}
+.documents{font-size:14px}
+.doc{flex-wrap:nowrap;justify-content:space-between;padding:9px 0;color:var(--green)}
+.doc span{margin-right:auto}
+details{margin:6px 0;padding-left:16px;border-left:2px solid var(--line)}
+summary{cursor:pointer;font-weight:550}
+.qr{width:200px;max-width:90%;height:auto;display:block;margin:auto}
+.qr+p{text-align:center}
+.wechat{background:var(--pale);border-radius:8px;padding:12px 14px;color:var(--green)}
+.wechat button{margin-left:auto;text-decoration:underline;font-size:14px}
+.contacts,.menu{display:grid;gap:14px}
+.menu>*{min-height:42px}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choice,.nav-area button{padding:8px 15px;border:1px solid var(--line);border-radius:8px;min-width:110px}
+.choice.selected{background:var(--pale);border-color:#b2d4c6;color:var(--green)}
+.choice small{color:var(--dim)}
+.nav-area{padding:10px 0;border-bottom:1px solid var(--line)}
+.nav-area>a{color:var(--dim);min-width:60px;justify-content:flex-start}
+@media(hover:hover){
+  .logo:hover,.city:hover,.links>*:hover,.estate-name:hover,.crumb a:hover,.crumb button:hover{color:#118273}
+  .contact:hover,.districts button:hover,.actions .profile-btn:hover,.switch button:hover,.choice:hover,.close:hover,.nav-area button:hover{background:#edf6f2;color:#09544a}
+  #lookup button:hover,.primary:hover{background:#084e46;box-shadow:0 3px 10px #064f4422}
+  .doc:hover,.out:hover{text-decoration:underline}
+}
+@media(min-width:1750px){
+  .hero-art{width:1400px;right:calc((100% - 1750px) / 2);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 88%,transparent)}
+}
+@media(max-width:1080px){
+  :root,:host{--gutter:4.5vw}
+  .hero-art{width:100%;mask-image:linear-gradient(90deg,transparent 13%,#0002 29%,black 55%)}
+  .hero .wrap{padding-block:48px}
+  #lookup{margin-top:25px}
+  .actions{min-width:145px}
+  article{gap:20px;padding:16px 20px 16px 16px;grid-template-columns:29% 1fr auto}
+  .numbers span{padding-right:12px}
+  .numbers span+span{padding-left:12px}
+  .numbers{margin-top:16px}
+  .numbers span:last-child{padding-right:0}
+  .cover{aspect-ratio:1.45}
+  .links{gap:25px}
+  .foot{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:870px){
+  .hero p{font-size:14px}
+  .hero .wrap{padding-block:40px}
+  .hero-art{width:95%;mask-image:linear-gradient(90deg,transparent 20%,#0003 34%,black 59%)}
+  h1{font-size:37px}
+  #lookup{width:50%;padding:5px 5px 5px 12px;gap:9px}
+  #lookup button{height:40px;padding-inline:18px}
+  #lookup input::placeholder{font-size:14px}
+  .numbers{font-size:13px}
+  .numbers span{padding-right:9px}
+  .numbers span+span{padding-left:9px}
+  .numbers svg{display:none}
+  .numbers b{font-size:14px}
+  .actions{min-width:0}
+  .actions>*{height:40px;font-size:14px;padding-inline:14px}
+  .actions .primary svg:last-child{display:none}
+  article{gap:16px}
+  .cover{aspect-ratio:1.22}
+  .toolbar{gap:16px}
+  .toolbar h2{font-size:22px}
+  .title-row h3{font-size:21px}
+  .districts{padding-left:16px}
+  .districts button{padding:5px 12px}
+  .links{gap:18px}
+  .logo{font-size:20px}
+  .city{margin-left:15px;padding-left:15px}
+  .switch{padding:2px}
+  #display{gap:10px}
+}
+@media(max-width:700px){
+  :root,:host{--gutter:5vw}
+  nav,.inside nav{min-height:60px}
+  .logo,.inside .logo{font-size:18px;gap:6px;letter-spacing:.04em}
+  .logo img,.inside img{width:30px;height:30px}
+  .city{margin-left:12px;padding-left:12px;gap:4px;font-size:14px}
+  .city span{max-width:23vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .city svg:first-child{display:none}
+  .links,.links .active{display:none}
+  .mobile-menu{display:inline-flex;margin-left:auto;width:38px;height:40px;justify-content:flex-end}
+  .mobile-contact{display:inline-flex;margin-left:auto;color:var(--green);height:40px;width:34px}
+  .mobile-contact+.mobile-menu{margin-left:4px;width:29px}
+  .mobile-menu svg{width:26px;height:26px}
+  .crumb .wrap,.crumb .wrap div{min-height:38px;gap:12px;font-size:13px;flex-wrap:wrap}
+  .crumb button,.crumb a{gap:4px}
+  .crumb button svg{display:none}
+  .hero .wrap{padding:32px 0 0;min-height:clamp(276px,64vw,350px)}
+  h1{font-size:clamp(30px,7.8vw,38px);letter-spacing:.028em}
+  .hero p{margin-top:8px;font-size:13px;letter-spacing:0}
+  .hero-art{height:47%;width:100%;top:auto;background-size:100% 100%;background-position:right bottom;mask-image:linear-gradient(180deg,transparent,#000 22%)}
+  #lookup{width:min(100%,428px);margin-top:18px;border-radius:10px;padding:4px 4px 4px 14px;gap:9px}
+  #lookup button{height:37px;font-size:14px;padding-inline:21px}
+  #lookup svg{width:18px}
+  .directory{padding:25px 0 36px}
+  .toolbar{margin-bottom:16px;flex-wrap:wrap;gap:14px}
+  .toolbar h2{font-size:21px}
+  #display{font-size:13px;gap:12px}
+  .districts{width:100%;padding:0;order:3;gap:6px}
+  .districts:before{display:none}
+  .districts button{font-size:13px}
+  .switch button{height:26px;width:31px}
+  article,.list article{grid-template-columns:minmax(0,1fr);border-radius:13px;gap:16px;padding:13px}
+  .cover{aspect-ratio:2.04;border-radius:8px}
+  .info,.actions{padding-inline:3px}
+  .title-row{margin-bottom:6px;gap:10px}
+  .area-tag{font-size:12px;line-height:21px}
+  .alias,.address{font-size:13px}
+  .address{margin-top:3px}
+  .numbers{margin-top:13px;gap:6px 0}
+  .numbers svg{display:inline;width:15px;height:15px}
+  .numbers span,.dialog-body .numbers span{padding-right:10px}
+  .numbers span+span,.dialog-body .numbers span+span{padding-left:10px}
+  .numbers span:last-child,.dialog-body .numbers span:last-child{padding-right:0}
+  .actions,.list .actions{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;padding-bottom:3px}
+  .actions:has(>:only-child){grid-template-columns:1fr}
+  .actions .primary svg:last-child{display:block;margin-left:0}
+  .actions svg{width:17px;height:17px}
+  .actions>*,.list .actions>*{height:41px;font-size:14px;padding-inline:6px;gap:6px}
+  .foot{font-size:12px;padding:21px 0 28px;gap:5px}
+  .foot strong{font-size:13px;margin-right:8px;padding-right:8px}
+  .dialog-title{padding:15px 18px}
+  .dialog-body{padding:18px}
+  .dialog-title h2{font-size:17px}
+}
+@media(max-width:380px){
+  .hero-art{background-size:auto 100%}
+  .mobile-contact{width:25px}
+  .mobile-contact+.mobile-menu{margin-left:0}
+  .hero p{font-size:12px}
+  .numbers svg,.actions .primary svg:last-child{display:none}
+  .numbers span,.dialog-body .numbers span{padding-right:7px}
+  .numbers span+span,.dialog-body .numbers span+span{padding-left:7px}
+  .actions>*,.list .actions>*{font-size:13px}
+  .crumb .wrap,.crumb .wrap div{gap:7px;font-size:12px}
+}
+
+/* 2026-12-20 · 正太车站照片 E2568，CC0 1.0。裁切仅在页面布局中完成。 */
+.give{margin-left:22px;padding:7px 18px;background:#116558;color:white;border-radius:8px;font-size:14px;white-space:nowrap;font-weight:570;height:38px;gap:7px}
+.give:hover{background:#094d45}
+.give svg{width:17px;height:17px;color:#ffdfa0}
+.links{gap:25px;font-size:14px}
+.logo{letter-spacing:.03em;white-space:nowrap}
+.hero{background:#f7f5ee}
+.hero-art{right:0;width:70%;background:url(zhengtai.jpg) 50% 85%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#0001 14%,#000b 30%,black 43%)}
+.credit{position:absolute;bottom:13px;right:24px;padding:3px 9px;font-size:11px;line-height:1.6;background:#10241e96;color:white;border-radius:5px}
+#status{color:var(--dim);font-size:14px;margin:0 0 16px}
+#status:empty{display:none}
+@media(min-width:1750px){.hero-art{width:65%;background-position:50% 84%}}
+@media(max-width:1150px){.links{gap:15px}.give{margin-left:14px}.logo{font-size:19px}.city{padding-left:12px;margin-left:12px}.contact{padding:0 11px}}
+@media(min-width:976px) and (max-width:1180px){.hero-art{width:62%;mask-image:linear-gradient(90deg,transparent 0%,#0001 13%,#000 38%)}}
+@media(max-width:975px){
+  .links{display:none}.give{margin-left:auto}
+  .mobile-menu{display:inline-flex;width:38px;height:40px;justify-content:flex-end;margin-left:6px}
+  .mobile-menu svg{width:25px;height:25px}
+  .hero-art{width:65%;background-position:50% 89%;mask-image:linear-gradient(90deg,transparent 0%,#0002 18%,#000 44%)}
+}
+@media(max-width:700px){
+  .hero-art{width:100%;height:48%;background-size:cover;background-position:50% 86%;mask-image:linear-gradient(180deg,transparent,#000 24%)}
+  .hero .wrap{padding-top:23px;min-height:clamp(319px,63vw,394px)}
+  .credit{font-size:10px;bottom:7px;right:10px}
+  .give{height:33px;padding:0 12px;font-size:13px}
+  .mobile-menu{width:27px}
+  .logo,.inside .logo{font-size:17px}
+  .logo img,.inside img{width:28px;height:28px}
+  .city{margin-left:9px;padding-left:9px}
+  .city span{max-width:14vw}
+  #lookup{margin-top:14px}
+}
+@media(max-width:430px){
+  .city{font-size:13px;gap:1px}
+  .give{padding:0 10px;gap:4px}
+  .logo,.inside .logo{font-size:16px;gap:4px}
+  .hero-art{background-position:50% 94%}
+}
+@media(max-width:374px){
+  .logo,.inside .logo{font-size:15px;letter-spacing:0}
+  .logo img,.inside img{width:23px;height:23px}
+  .give svg{display:none}
+  .city{margin-left:7px;padding-left:6px}
+  .city span{max-width:13vw}
+  #lookup input::placeholder{font-size:12px}
+}
+
