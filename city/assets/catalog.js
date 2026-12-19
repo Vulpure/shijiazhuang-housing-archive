@@ -42,8 +42,11 @@
   async function read(path){
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),8000);
     try {
-      const res=await fetch(new URL(path,base),{headers:{Range:'bytes=0-32767'},mode:'same-origin',credentials:'omit',
-        cache:'no-cache',signal:controller.signal});
+      const metadataURL=new URL(path,base);
+      // 正常打开报告时使用原址。避免截断的元数据响应被浏览器或中间缓存用于展示。
+      metadataURL.searchParams.set('atlas-metadata','1');
+      const res=await fetch(metadataURL,{headers:{Range:'bytes=0-32767'},mode:'same-origin',credentials:'omit',
+        cache:'no-store',signal:controller.signal});
       if(res.status===404||res.status===410)return null;
       if(!res.ok||!res.body)throw Error('无法读取 '+res.status);
       const reader=res.body.getReader(), decoder=new TextDecoder();
